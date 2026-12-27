@@ -1,0 +1,55 @@
+def render():
+global t
+img = Image.new('RGB', (W, H), (0, 0, 0))
+draw = ImageDraw.Draw(img)
+for _ in range(115):
+grid[random.randint(0, ROWS - 1)][random.randint(0, COLS - 1)] = random.choice(POOL)
+cyc = t % 13.5
+beat_pulse = 1.0
+if cyc 6.2:
+p = min(1.0, (cyc - 6.2) / 4.3)
+zm = 1.0 + (p ** 2.6) * 11.5
+cx, cy = COLS * 0.5, ROWS * 0.5
+[Ссылка]
+Image Editor - Free Online Photo Editor for Google Drive
+http://Image.new
+for r in range(ROWS):
+y_px = r * CH
+for c in range(COLS):
+ex = (c - cx) / (COLS * 0.42) / zm
+ey = (r - cy) / (ROWS * 0.44) / zm
+ix = ex - lx
+iy = ey - ly
+rad_c = math.sqrt((ex * 0.7) ** 2 + ey ** 2)
+wave_rev = max(0.0, min(1.0, (cyc * 0.68 - rad_c * 0.45)))
+rev = (wave_rev ** 1.5) * beat_pulse
+eo = 0.43 * blk * max(0.0, 1.0 - (ex * 0.88) ** 2)
+in_eye = (abs(ey) 2.0 and dist 10:
+draw.text((c * CW, y_px), grid[r][c], fill=(cr, cg, cb), font=font)
+tk_img = ImageTk.PhotoImage(img)
+lbl.config(image=tk_img)
+lbl.image = tk_img
+t += 0.065
+root.after(14, render)
+render()
+root.mainloop()
+for r in range(ROWS):
+y_px = r * CH
+for c in range(COLS):
+ex = (c - cx) / (COLS * 0.42) / zm
+ey = (r - cy) / (ROWS * 0.44) / zm
+ix = ex - lx
+iy = ey - ly
+rad_c = math.sqrt((ex * 0.7) ** 2 + ey ** 2)
+wave_rev = max(0.0, min(1.0, (cyc * 0.68 - rad_c * 0.45)))
+rev = (wave_rev ** 1.5) * beat_pulse
+eo = 0.43 * blk * max(0.0, 1.0 - (ex * 0.88) ** 2)
+in_eye = (abs(ey) 2.0 and dist 10:
+draw.text((c * CW, y_px), grid[r][c], fill=(cr, cg, cb), font=font)
+tk_img = ImageTk.PhotoImage(img)
+lbl.config(image=tk_img)
+lbl.image = tk_img
+t += 0.065
+root.after(14, render)
+render()
+root.mainloop()
